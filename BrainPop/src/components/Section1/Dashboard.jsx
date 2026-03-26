@@ -4,15 +4,15 @@ import { Share2, Heart, Ellipsis, BookOpen, TrendingUp } from "lucide-react";
 
 const Dashboard = () => {
   return (
-    <div className="flex text-white p-8 gap-8 bg-[#0f172a] min-h-screen">
-      
+    <div className="flex flex-col md:flex-row text-white p-6 md:p-8 gap-8 bg-[#0f172a] min-h-screen overflow-x-hidden">
+
       {/* LEFT PANEL */}
-      <div className="w-[320px] bg-[#111827] rounded-3xl p-6 flex flex-col gap-6 shadow-lg">
+      <div className="w-full md:w-[320px] bg-[#111827] rounded-3xl p-6 flex flex-col gap-6 shadow-lg">
 
         <img
           src="https://plus.unsplash.com/premium_vector-1765485232220-aaef147d4829?w=600"
           alt="Deck"
-          className="rounded-2xl"
+          className="rounded-2xl w-full object-cover"
         />
 
         {/* ACTION BUTTONS */}
@@ -55,12 +55,11 @@ const Dashboard = () => {
 
       </div>
 
-
       {/* RIGHT SIDE */}
       <div className="flex-1 flex flex-col gap-6">
 
-        {/* SMALL STATS SECTION */}
-        <div className="flex gap-6">
+        {/* STATS */}
+        <div className="flex flex-wrap gap-6">
 
           <div className="bg-[#1f2937] p-4 rounded-xl flex items-center gap-3">
             <BookOpen className="text-purple-400" />
@@ -80,7 +79,7 @@ const Dashboard = () => {
 
         </div>
 
-        {/* KEEP RIGHT SECTION SAME */}
+        {/* RIGHT SECTION */}
         <Rightsection />
 
       </div>

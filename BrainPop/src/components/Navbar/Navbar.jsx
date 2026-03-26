@@ -1,25 +1,24 @@
 import React from "react";
 import { Brain, Search } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   return (
     <div className="flex items-center justify-between px-8 py-4 bg-gray-900 text-white sticky top-0 z-50">
-
       {/* LOGO */}
-      <div className="flex items-center gap-3 cursor-pointer">
+      {/* LOGO (Clickable) */}
+      <Link to="/" className="flex items-center gap-3">
         <div className="bg-purple-600 p-2 rounded-full">
           <Brain size={22} />
         </div>
-        <h1 className="text-xl font-bold hover:text-purple-400">
-          BrainPop
-        </h1>
-      </div>
+        <h1 className="text-xl font-bold hover:text-purple-400">BrainPop</h1>
+      </Link>
 
-      {/* NAV LINKS */}
+      {/* LINKS */}
       <div className="flex items-center gap-6">
-        <a href="#" className="hover:text-purple-400">
+        <Link to="/explore" className="hover:text-purple-400 transition">
           Explore
-        </a>
+        </Link>
 
         {/* SEARCH BAR */}
         <div className="flex items-center bg-gray-800 px-3 py-1 rounded-lg">
@@ -47,7 +46,6 @@ const Navbar = () => {
           <option>Sign out</option>
         </select>
       </div>
-
     </div>
   );
 };
