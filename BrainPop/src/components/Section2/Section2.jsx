@@ -1,6 +1,6 @@
 import React from 'react'
 import ExploreSection from './ExploreSection'
-import Footer from './Footer'
+import Footer from '../Footer/Footer'
 
 
 const Section2 = () => {

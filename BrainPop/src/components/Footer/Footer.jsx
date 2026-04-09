@@ -1,93 +1,55 @@
 import React from "react";
-import { FaGithub, FaTwitter, FaLinkedin } from "react-icons/fa";
+import { Link, useLocation } from "react-router-dom";
+import { Home, Compass, BookOpen, User } from "lucide-react";
+
+const navigation = [
+  { name: "Home", href: "/", icon: Home },
+  { name: "Explore", href: "/explore", icon: Compass },
+  { name: "Decks", href: "/deck/vocabulary-for-beginners", icon: BookOpen }, // Mock link to a specific deck
+  { name: "Profile", href: "#", icon: User },
+];
 
 const Footer = () => {
+  const location = useLocation();
+
   return (
-    <footer className="bg-slate-900 text-gray-300">
-      {/* Top Section */}
-      <div className="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 md:grid-cols-3 gap-10">
-        {/* Logo / About */}
-        <div>
-          <h2 className="text-3xl font-bold text-white mb-4">BrainPop</h2>
+    <div className="fixed bottom-0 left-0 right-0 z-50 px-4 pb-4 pt-1 pointer-events-none flex justify-center">
+      <div className="w-full max-w-md pointer-events-auto bg-white/80 dark:bg-[#1e293b]/90 backdrop-blur-xl border border-gray-200 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-2xl rounded-3xl px-6 py-3 flex items-center justify-between transition-colors duration-300">
+        
+        {navigation.map((item) => {
+          const isActive = location.pathname === item.href;
+          const Icon = item.icon;
+          
+          return (
+            <Link
+              key={item.name}
+              to={item.href}
+              className="flex flex-col items-center gap-1 group"
+            >
+              <div 
+                className={`p-2.5 rounded-2xl transition-all duration-300 ${
+                  isActive 
+                    ? "bg-teal-50 text-teal-600 dark:bg-purple-500/20 dark:text-purple-400 scale-110" 
+                    : "text-gray-400 hover:bg-gray-50 hover:text-gray-600 dark:hover:bg-white/5 dark:hover:text-gray-300"
+                }`}
+              >
+                <Icon size={22} strokeWidth={isActive ? 2.5 : 2} />
+              </div>
+              <span 
+                className={`text-[10px] font-bold transition-colors ${
+                  isActive 
+                    ? "text-teal-600 dark:text-purple-400" 
+                    : "text-gray-400 dark:text-gray-500"
+                }`}
+              >
+                {item.name}
+              </span>
+            </Link>
+          );
+        })}
 
-          <p className="text-gray-400 leading-relaxed text-sm">
-            Learn English smarter with interactive flashcards, quizzes, and
-            vocabulary collections designed to make language learning fun and
-            engaging.
-          </p>
-
-          {/* Social Icons */}
-          <div className="flex gap-4 mt-5 text-lg">
-            <FaGithub className="hover:text-purple-400 cursor-pointer transition" />
-            <FaTwitter className="hover:text-purple-400 cursor-pointer transition" />
-            <FaLinkedin className="hover:text-purple-400 cursor-pointer transition" />
-          </div>
-        </div>
-
-        {/* Quick Links */}
-        <div>
-          <h3 className="text-white text-lg font-semibold mb-4">Quick Links</h3>
-
-          <ul className="space-y-3 text-sm">
-            <li className="hover:text-purple-400 cursor-pointer transition">
-              Home
-            </li>
-
-            <li className="hover:text-purple-400 cursor-pointer transition">
-              Vocabulary
-            </li>
-
-            <li className="hover:text-purple-400 cursor-pointer transition">
-              Quiz
-            </li>
-
-            <li className="hover:text-purple-400 cursor-pointer transition">
-              Categories
-            </li>
-
-            <li className="hover:text-purple-400 cursor-pointer transition">
-              About
-            </li>
-          </ul>
-        </div>
-
-        {/* Contact */}
-        <div>
-          <h3 className="text-white text-lg font-semibold mb-4">Contact</h3>
-
-          <p className="text-sm text-gray-400">Email: brainpop@gmail.com</p>
-
-          <p className="text-sm text-gray-400 mt-2">
-            Support: support@brainpop.com
-          </p>
-
-          <p className="text-sm text-gray-400 mt-2">
-            Location: Online Learning Platform
-          </p>
-        </div>
       </div>
-
-      {/* Bottom Section */}
-      <div className="border-t border-gray-700">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
-          <p>© 2026 BrainPop. All rights reserved.</p>
-
-          <div className="flex gap-6 mt-2 md:mt-0">
-            <span className="hover:text-purple-400 cursor-pointer transition">
-              Privacy
-            </span>
-
-            <span className="hover:text-purple-400 cursor-pointer transition">
-              Terms
-            </span>
-
-            <span className="hover:text-purple-400 cursor-pointer transition">
-              Cookies
-            </span>
-          </div>
-        </div>
-      </div>
-    </footer>
+    </div>
   );
 };
 

@@ -1,89 +1,133 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Rightsection from "./Rightsection";
-import { Share2, Heart, Ellipsis, BookOpen, TrendingUp } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { BookOpen, Edit3, Flame, ChevronRight } from "lucide-react";
+import Card from "../ui/Card";
+import API from "../../api/axios";
 
 const Dashboard = () => {
-  return (
-    <div className="flex flex-col md:flex-row text-white p-6 md:p-8 gap-8 bg-[#0f172a] min-h-screen overflow-x-hidden">
+  const navigate = useNavigate();
 
-      {/* LEFT PANEL */}
-      <div className="w-full md:w-[320px] bg-[#111827] rounded-3xl p-6 flex flex-col gap-6 shadow-lg">
+  // ✅ state inside component
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-        <img
-          src="https://plus.unsplash.com/premium_vector-1765485232220-aaef147d4829?w=600"
-          alt="Deck"
-          className="rounded-2xl w-full object-cover"
-        />
+  // ✅ fetch user from backend
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const res = await API.get("/user/profile");
+        setUser(res.data);
+      } catch (err) {
+        console.log("Fetch user error:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-        {/* ACTION BUTTONS */}
-        <div className="flex items-center gap-3">
-          <button className="bg-purple-600 px-4 py-2 rounded-xl text-sm hover:bg-purple-700 transition">
-            Browse
-          </button>
+    fetchUser();
+  }, []);
 
-          <button className="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-600">
-            <Share2 size={18} />
-          </button>
-
-          <button className="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-600">
-            <Heart size={16} />
-          </button>
-
-          <button className="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-600">
-            <Ellipsis size={18} />
-          </button>
-        </div>
-
-        {/* TITLE */}
-        <h2 className="text-xl font-semibold">
-          Vocabulary for Beginners
-        </h2>
-
-        <p className="text-gray-400 text-sm">
-          Start your journey into English with beginner-friendly vocabulary
-          decks designed to improve your speaking and writing skills.
-        </p>
-
-        {/* WORD OF THE DAY */}
-        <div className="bg-[#1f2937] p-4 rounded-xl">
-          <h3 className="text-sm font-semibold mb-2">Word of the Day</h3>
-          <p className="text-lg font-bold text-purple-400">Curious</p>
-          <p className="text-xs text-gray-400 mt-1">
-            eager to know or learn something.
-          </p>
-        </div>
-
+  // ✅ loading UI
+  if (loading) {
+    return (
+      <div className="h-screen flex justify-center items-center">
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-purple-500"></div>
       </div>
+    );
+  }
 
-      {/* RIGHT SIDE */}
-      <div className="flex-1 flex flex-col gap-6">
+  const name = user?.name || "Student";
+  const xp = user?.xp || 0;
+  const streak = user?.streak || 0;
 
-        {/* STATS */}
-        <div className="flex flex-wrap gap-6">
+  // Greeting
+  const hour = new Date().getHours();
+  const greeting =
+    hour < 12 ? "Good Morning" : hour < 18 ? "Good Afternoon" : "Good Evening";
+  if (loading) {
+    return (
+      <div className="h-screen flex justify-center items-center">
+        <div className="animate-spin h-10 w-10 border-b-2 border-purple-500 rounded-full"></div>
+      </div>
+    );
+  }
 
-          <div className="bg-[#1f2937] p-4 rounded-xl flex items-center gap-3">
-            <BookOpen className="text-purple-400" />
-            <div>
-              <p className="text-xs text-gray-400">Decks</p>
-              <h3 className="font-bold">12</h3>
-            </div>
+  return (
+    <div className="w-full min-h-screen text-gray-900 dark:text-white pb-32">
+
+      {/* Background */}
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px] hidden dark:block"></div>
+
+      <div className="relative px-6 md:px-10 py-8 max-w-[1400px] mx-auto flex flex-col gap-8">
+
+        {/* HEADER */}
+        <div>
+          <p className="text-gray-500 flex items-center gap-2">
+            <Flame size={16} className="text-orange-500" /> {streak} Day Streak!
+          </p>
+          <h1 className="text-3xl font-bold">
+            {greeting},{" "}
+            <span className="text-purple-500">{name}</span>
+          </h1>
+        </div>
+
+        {/* CARDS */}
+        <div className="grid md:grid-cols-2 gap-5">
+
+          <div
+            onClick={() => navigate("/deck/vocabulary-quiz")}
+            className="bg-teal-50 dark:bg-teal-900/20 rounded-3xl p-6 cursor-pointer hover:scale-[1.02]"
+          >
+            <BookOpen size={28} />
+            <h2 className="text-xl font-bold mt-4">Vocabulary</h2>
+            <p className="text-sm">Learn new words easily.</p>
+            <ChevronRight />
           </div>
 
-          <div className="bg-[#1f2937] p-4 rounded-xl flex items-center gap-3">
-            <TrendingUp className="text-purple-400" />
-            <div>
-              <p className="text-xs text-gray-400">Words Learned</p>
-              <h3 className="font-bold">240</h3>
-            </div>
+          <div
+            onClick={() => navigate("/deck/grammar")}
+            className="bg-pink-50 dark:bg-pink-900/20 rounded-3xl p-6 cursor-pointer hover:scale-[1.02]"
+          >
+            <Edit3 size={28} />
+            <h2 className="text-xl font-bold mt-4">Grammar</h2>
+            <p className="text-sm">Improve sentence structure.</p>
+            <ChevronRight />
           </div>
 
         </div>
+
+        {/* PROGRESS */}
+        <h3 className="text-xl font-bold mt-4">Your Progress</h3>
+        <Card>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div>
+              <h1 className="text-2xl font-bold">{xp}</h1>
+              <p className="text-xs">Total XP</p>
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold">42</h1>
+              <p className="text-xs">Words Learned</p>
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold">12</h1>
+              <p className="text-xs">Day Streak</p>
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold">   {streak} </h1>
+              <p className="text-xs">League</p>
+            </div>
+          </div>
+        </Card>
 
         {/* RIGHT SECTION */}
-        <Rightsection />
+        <div className="mt-8">
+          <h3 className="text-xl font-bold mb-4">Explore Decks</h3>
+
+          {Rightsection ? <Rightsection /> : <p>Loading decks...</p>}
+        </div>
 
       </div>
-
     </div>
   );
 };
